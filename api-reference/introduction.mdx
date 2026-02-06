@@ -1,33 +1,57 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: "API introduction"
+description: "FlowLeap REST API reference"
 ---
 
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
+The FlowLeap API lets you create and manage workflows, triggers, and integrations programmatically.
 
-## Welcome
+## Base URL
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
-
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/mintlify/starter/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+```
+https://api.flowleap.co/v1
+```
 
 ## Authentication
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+All API requests require a Bearer token. Include it in the `Authorization` header:
+
+```bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.flowleap.co/v1/workflows
+```
+
+You can generate API keys from **Settings > API Keys** in the FlowLeap dashboard.
+
+## Response format
+
+All responses return JSON. Successful responses include a `data` field:
 
 ```json
-"security": [
-  {
-    "bearerAuth": []
+{
+  "data": { ... },
+  "meta": {
+    "request_id": "req_abc123"
   }
-]
+}
 ```
+
+Error responses include an `error` field:
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Workflow not found"
+  }
+}
+```
+
+## Rate limits
+
+API requests are rate-limited to 100 requests per minute per API key. Rate limit headers are included in every response:
+
+| Header | Description |
+| --- | --- |
+| `X-RateLimit-Limit` | Maximum requests per minute |
+| `X-RateLimit-Remaining` | Remaining requests in the current window |
+| `X-RateLimit-Reset` | Unix timestamp when the limit resets |

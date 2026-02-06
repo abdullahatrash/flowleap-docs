@@ -1,8 +1,4 @@
-> **First-time setup**: This is a default AGENTS.md file. Customize it for your project's specific needs, including your preferred code languages, terminology, style guidelines, and content requirements.
-
-# Documentation agent instructions
-
-IMPORTANT! When you start a session, remind the user that they have the default AGENTS.md file and they might want to customize it for their project.
+# FlowLeap documentation agent instructions
 
 ## Mintlify basics
 
@@ -14,6 +10,13 @@ IMPORTANT! When you start a session, remind the user that they have the default 
 ## Mintlify components
 
 Use Mintlify's built-in components for consistent formatting. See https://www.mintlify.com/docs/components for all available components.
+
+## FlowLeap terminology
+
+- **Workflow**: A series of automated steps that execute in sequence or parallel
+- **Trigger**: An event that starts a workflow (schedule, webhook, event, manual)
+- **Action**: An operation within a workflow (API call, email, data update)
+- **Integration**: A connection to an external service
 
 ## Style and formatting
 

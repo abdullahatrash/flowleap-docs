@@ -1,4 +1,44 @@
 ---
-title: 'Delete Plant'
-openapi: 'DELETE /plants/{id}'
+title: "Delete workflow"
+description: "Delete a workflow from your workspace"
 ---
+
+## Endpoint
+
+```
+DELETE /v1/workflows/{workflow_id}
+```
+
+## Headers
+
+| Header | Required | Description |
+| --- | --- | --- |
+| `Authorization` | Yes | `Bearer YOUR_API_KEY` |
+
+## Path parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `workflow_id` | string | The ID of the workflow to delete |
+
+## Example request
+
+```bash
+curl -X DELETE https://api.flowleap.co/v1/workflows/wf_abc123 \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+## Response
+
+```json
+{
+  "data": {
+    "id": "wf_abc123",
+    "deleted": true
+  }
+}
+```
+
+<Warning>
+  Deleting a workflow is permanent and cannot be undone. All associated execution history will also be deleted.
+</Warning>

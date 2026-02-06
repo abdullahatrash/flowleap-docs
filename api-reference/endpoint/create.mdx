@@ -1,4 +1,66 @@
 ---
-title: 'Create Plant'
-openapi: 'POST /plants'
+title: "Create workflow"
+description: "Create a new workflow in your workspace"
 ---
+
+## Endpoint
+
+```
+POST /v1/workflows
+```
+
+## Headers
+
+| Header | Required | Description |
+| --- | --- | --- |
+| `Authorization` | Yes | `Bearer YOUR_API_KEY` |
+| `Content-Type` | Yes | `application/json` |
+
+## Request body
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | Name of the workflow |
+| `description` | string | No | Description of the workflow |
+| `trigger` | object | No | Trigger configuration |
+| `steps` | array | No | Array of workflow steps |
+
+## Example request
+
+```bash
+curl -X POST https://api.flowleap.co/v1/workflows \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "New User Onboarding",
+    "description": "Send welcome email and set up account",
+    "trigger": {
+      "type": "event",
+      "event": "user.created"
+    },
+    "steps": [
+      {
+        "type": "action",
+        "action": "send_email",
+        "config": {
+          "template": "welcome"
+        }
+      }
+    ]
+  }'
+```
+
+## Response
+
+```json
+{
+  "data": {
+    "id": "wf_def456",
+    "name": "New User Onboarding",
+    "description": "Send welcome email and set up account",
+    "status": "draft",
+    "created_at": "2025-01-21T09:00:00Z",
+    "updated_at": "2025-01-21T09:00:00Z"
+  }
+}
+```

@@ -1,0 +1,60 @@
+---
+title: "Automation"
+description: "Automate processes with triggers, conditions, and scheduled tasks"
+icon: "bolt"
+---
+
+FlowLeap automation lets you run workflows without manual intervention. Set up triggers to start workflows automatically based on events, schedules, or conditions.
+
+## Triggers
+
+Triggers define when a workflow starts executing.
+
+| Trigger type | Description |
+| --- | --- |
+| **Schedule** | Run workflows at specific times or intervals (cron) |
+| **Webhook** | Start a workflow when an external event is received |
+| **Event** | React to changes in your data or application state |
+| **Manual** | Trigger a workflow on demand from the dashboard or API |
+
+## Conditions
+
+Use conditions to control workflow execution based on data:
+
+```json
+{
+  "condition": "data.status == 'active'",
+  "then": "send_notification",
+  "else": "skip"
+}
+```
+
+Supported operators include `==`, `!=`, `>`, `<`, `>=`, `<=`, `contains`, and `matches`.
+
+## Scheduled workflows
+
+Set up recurring workflows using cron expressions:
+
+| Schedule | Cron expression |
+| --- | --- |
+| Every hour | `0 * * * *` |
+| Daily at 9 AM | `0 9 * * *` |
+| Every Monday | `0 0 * * 1` |
+| First day of month | `0 0 1 * *` |
+
+## Error handling
+
+Configure what happens when a step fails:
+
+- **Retry**: Automatically retry the failed step with configurable backoff.
+- **Fallback**: Execute an alternative step on failure.
+- **Notify**: Send an alert when a workflow fails.
+
+## Monitoring
+
+Track your automations in the **Logs** section of the dashboard. Each workflow run shows:
+
+- Start and end time
+- Status (success, failed, running)
+- Input and output data for each step
+- Error messages for failed steps

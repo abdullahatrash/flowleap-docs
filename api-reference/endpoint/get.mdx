@@ -1,4 +1,45 @@
 ---
-title: 'Get Plants'
-openapi: 'GET /plants'
+title: "List workflows"
+description: "Retrieve a list of all workflows in your workspace"
 ---
+
+## Endpoint
+
+```
+GET /v1/workflows
+```
+
+## Headers
+
+| Header | Required | Description |
+| --- | --- | --- |
+| `Authorization` | Yes | `Bearer YOUR_API_KEY` |
+
+## Query parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `limit` | integer | Number of results to return (default: 20, max: 100) |
+| `offset` | integer | Number of results to skip |
+| `status` | string | Filter by status: `active`, `inactive`, `draft` |
+
+## Response
+
+```json
+{
+  "data": [
+    {
+      "id": "wf_abc123",
+      "name": "Welcome Email Sequence",
+      "status": "active",
+      "created_at": "2025-01-15T10:30:00Z",
+      "updated_at": "2025-01-20T14:22:00Z"
+    }
+  ],
+  "meta": {
+    "total": 42,
+    "limit": 20,
+    "offset": 0
+  }
+}
+```
